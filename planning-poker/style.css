@@ -1,0 +1,33 @@
+body{
+    background-color: #020618;
+}
+
+#app {
+    cursor: default;
+}
+
+h1, h2{
+    color:#ffffff;
+    font-weight: bold;
+}
+
+#plateau{
+    width : 450px;
+    height: 450px;
+    background-color:#1d293d;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 2fr 2fr;
+}
+#plateau h2{
+    align-self: center;
+    justify-self: center;
+}
+
+#divNbJoueurs{
+    align-self: start;
+    justify-self: center;
+    
+}
+
