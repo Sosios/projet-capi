@@ -20,7 +20,12 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <ou
 - **Ce que nous avons vérifié** : <tests lancés, lecture ligne à ligne, essai manuel...>
 - **Ce que nous avons changé ou rejeté, et pourquoi** :
 
-### AAAA-MM-JJ : ...
+### 2026-11-09 : Pas une tâche précise
+
+- **Demande (résumé fidèle)** : ça consiste en quoi de séparer l'interface et la logique
+- **Résultat** : tel quel
+- **Ce que nous avons vérifié** : lecture ligne à ligne
+- **Ce que nous avons changé ou rejeté, et pourquoi** :
 
 ## Bilan (à compléter en séance 4, 3 lignes)
 
