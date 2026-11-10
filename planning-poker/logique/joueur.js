@@ -7,4 +7,5 @@ function initJoueur(){
     })
     console.log(joueurs);
     clearPlateau();
+    afficherImportBacklog();
 }

@@ -15,11 +15,11 @@ function afficherInputJoueur(){
     phaseTitre.innerHTML="Entrer le nom de chaque joueurs"
     plateau.appendChild(phaseTitre);
     
-    const divForm = document.createElement('div');
-    divForm.style.display = 'grid';
-    divForm.style.alignSelf = 'start';
-    divForm.style.justifySelf = 'center';
-    divForm.style.rowGap = '5px';
+    const divFormJoueur = document.createElement('div');
+    divFormJoueur.style.display = 'grid';
+    divFormJoueur.style.alignSelf = 'start';
+    divFormJoueur.style.justifySelf = 'center';
+    divFormJoueur.style.rowGap = '5px';
 
     for (let i=0 ; i < nbJoueurs ; i++){
         
@@ -36,7 +36,7 @@ function afficherInputJoueur(){
 
         divJoueur.appendChild(labelJoueur);
         divJoueur.appendChild(inputJoueur);
-        divForm.appendChild(divJoueur);
+        divFormJoueur.appendChild(divJoueur);
     }
 
     const confirmerJoueur = document.createElement('button');
@@ -45,8 +45,8 @@ function afficherInputJoueur(){
     confirmerJoueur.onclick = initJoueur;
     confirmerJoueur.style.marginTop = '10px';
     
-    divForm.appendChild(confirmerJoueur);
-    plateau.appendChild(divForm);
+    divFormJoueur.appendChild(confirmerJoueur);
+    plateau.appendChild(divFormJoueur);
 }
 
 function clearPlateau(){
@@ -56,6 +56,41 @@ function clearPlateau(){
     }
 }
 
+function afficherImportBacklog(){
+    clearPlateau();
+    
+    const lblBacklog = document.createElement('h2');
+    lblBacklog.id = 'lblBacklog';
+    lblBacklog.innerHTML= "Importer votre backlog (format JSON) :";
+
+    const divFormBacklog = document.createElement('div');
+    divFormBacklog.style.display = 'grid';
+    divFormBacklog.style.alignSelf = 'start';
+    divFormBacklog.style.justifySelf = 'center';
+    divFormBacklog.style.rowGap = '5px';
+
+    const backlog = document.createElement('input');
+    backlog.type = 'file';
+    backlog.id = 'backlog';
+
+    const confirmerBacklog = document.createElement('button');
+    confirmerBacklog.id = 'confirmerBacklog';
+    confirmerBacklog.innerHTML = 'Confirmer';
+    confirmerBacklog.onclick = lancerVote;
+
+    divFormBacklog.appendChild(lblBacklog);
+    divFormBacklog.appendChild(backlog);
+    divFormBacklog.appendChild(confirmerBacklog);
+    plateau.appendChild(divFormBacklog);
+
+}
+
+function afficherFonctionnalite(id){
+    clearPlateau();
+    const titreFonctionnalite = document.createElement('h2');
+    titreFonctionnalite.innerHTML = id +': ' + getFonctionnalite(id);
+    plateau.appendChild(titreFonctionnalite);
+}
 
 window.onload = (event) => {
 	initPlanningPoker();
