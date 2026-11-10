@@ -34,6 +34,13 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <ou
 - **Ce que nous avons vérifié** : lecture ligne à ligne
 - **Ce que nous avons changé ou rejeté, et pourquoi** : On a changé la fonction getFonctionnalite, elle renvoyait l'objet en entier mais on voulait juste le titre 
 
+### 2026-11-09 : (US-05)
+
+- **Demande (résumé fidèle)** : Rédige la partie technique du README. On lui a fournit le sujet de la séance 1 ainsi que la charte d'usage de l'IA qui est présent dans la partie organisation ainsi que les différents fichiers du projet
+- **Résultat** : tel quel
+- **Ce que nous avons vérifié** : lecture ligne à ligne
+- **Ce que nous avons changé ou rejeté, et pourquoi** : 
+
 ## Bilan (à compléter en séance 4, 3 lignes)
 
 - Nombre d'entrées et de propositions rejetées ou corrigées :
