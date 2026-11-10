@@ -51,4 +51,4 @@ En cas de fichier absent ou de JSON invalide, un message d'erreur s'affiche.
 
 ## Choix et justification
 
-Nous avons choisi Javascript car nous le voyons actuellement en cours, et qu'il est adapté pour le développement côté client? 
+Nous avons choisi Javascript car nous le voyons actuellement en cours, et qu'il est adapté pour le développement côté client.
