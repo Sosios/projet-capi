@@ -1,9 +1,11 @@
 const cartes = [0,0.5,1,2,3,5,8,13,20,40,100,'?','café']
-let typeVote, noTour, fonctionnalite, fonctionnalites;
+let typeVote, noTour, fonctionnalite, noFonctionnalite;
 
 
-function lancerVote(proposition){
-
+async function lancerVote(){
+    await chargerBacklog();
+    noFonctionnalite = 1;
+    afficherFonctionnalite("F" + noFonctionnalite)
 }
 
 function vote(carte){

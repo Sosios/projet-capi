@@ -20,12 +20,19 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <ou
 - **Ce que nous avons vérifié** : <tests lancés, lecture ligne à ligne, essai manuel...>
 - **Ce que nous avons changé ou rejeté, et pourquoi** :
 
-### 2026-11-09 : Pas une tâche précise
+### 2026-11-09 : Séparation interface et logique
 
 - **Demande (résumé fidèle)** : ça consiste en quoi de séparer l'interface et la logique
 - **Résultat** : tel quel
 - **Ce que nous avons vérifié** : lecture ligne à ligne
 - **Ce que nous avons changé ou rejeté, et pourquoi** :
+
+### 2026-11-09 : (US-05)
+
+- **Demande (résumé fidèle)** : Développe une fonction qui récupère toutes les fonctionnalités du backlog fichier JSON et les mets dans une variable fonctionnalites déclaré au préalable, et une fonction getFonctionnalite, c'est deux fonctions iront dans un fichier backlog.js. On a fourni le fichier exemples/backlog.json et le fichier /interface/app.js
+- **Résultat** : modifié
+- **Ce que nous avons vérifié** : lecture ligne à ligne
+- **Ce que nous avons changé ou rejeté, et pourquoi** : On a changé la fonction getFonctionnalite, elle renvoyait l'objet en entier mais on voulait juste le titre 
 
 ## Bilan (à compléter en séance 4, 3 lignes)
 
