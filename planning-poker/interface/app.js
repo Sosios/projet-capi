@@ -76,7 +76,7 @@ function afficherImportBacklog(){
     const confirmerBacklog = document.createElement('button');
     confirmerBacklog.id = 'confirmerBacklog';
     confirmerBacklog.innerHTML = 'Confirmer';
-    confirmerBacklog.onclick = lancerVote;
+    confirmerBacklog.onclick = initVote;
 
     divFormBacklog.appendChild(lblBacklog);
     divFormBacklog.appendChild(backlog);
@@ -90,6 +90,88 @@ function afficherFonctionnalite(id){
     const titreFonctionnalite = document.createElement('h2');
     titreFonctionnalite.innerHTML = id +': ' + getFonctionnalite(id);
     plateau.appendChild(titreFonctionnalite);
+}
+
+// Écran intermédiaire : aucun vote n'est visible, on invite le joueur suivant
+function afficherPasseAppareil(id, nomJoueur){
+    afficherFonctionnalite(id);
+
+    const divPasse = document.createElement('div');
+    divPasse.className = 'zoneVote';
+
+    const message = document.createElement('p');
+    message.className = 'messageVote';
+    message.textContent = "Au tour de " + nomJoueur;
+
+    const btnPret = document.createElement('button');
+    btnPret.id = 'btnPret';
+    btnPret.textContent = "Voir mes cartes";
+    btnPret.onclick = demarrerVoteJoueur;
+
+    divPasse.appendChild(message);
+    divPasse.appendChild(btnPret);
+    plateau.appendChild(divPasse);
+}
+
+// Les cartes d'un joueur ; un clic enregistre le vote et masque tout
+function afficherCartes(id, nomJoueur){
+    afficherFonctionnalite(id);
+
+    const divVote = document.createElement('div');
+    divVote.className = 'zoneVote';
+
+    const message = document.createElement('p');
+    message.className = 'messageVote';
+    message.textContent = nomJoueur + ", choisissez une carte";
+    divVote.appendChild(message);
+
+    const divCartes = document.createElement('div');
+    divCartes.id = 'cartes';
+    cartes.forEach((carte) => {
+        const btn = document.createElement('button');
+        btn.className = 'carte';
+        btn.textContent = carte;
+        btn.onclick = () => vote(carte);
+        divCartes.appendChild(btn);
+    });
+    divVote.appendChild(divCartes);
+    plateau.appendChild(divVote);
+}
+
+function afficherTousOntVote(id){
+    afficherFonctionnalite(id);
+
+    const divFin = document.createElement('div');
+    divFin.className = 'zoneVote';
+
+    const message = document.createElement('p');
+    message.className = 'messageVote';
+    message.textContent = "Tous les joueurs ont voté";
+
+    const btnReveler = document.createElement('button');
+    btnReveler.id = 'btnReveler';
+    btnReveler.textContent = "Révéler les votes";
+    btnReveler.onclick = reveler;
+
+    divFin.appendChild(message);
+    divFin.appendChild(btnReveler);
+    plateau.appendChild(divFin);
+}
+
+function afficherVotesReveles(id, noms, votes){
+    afficherFonctionnalite(id);
+
+    const divResultat = document.createElement('div');
+    divResultat.className = 'zoneVote';
+    divResultat.id = 'votesReveles';
+
+    noms.forEach((nom, i) => {
+        const ligne = document.createElement('p');
+        ligne.className = 'messageVote';
+        ligne.textContent = nom + " : " + votes[i];
+        divResultat.appendChild(ligne);
+    });
+    plateau.appendChild(divResultat);
 }
 
 window.onload = (event) => {

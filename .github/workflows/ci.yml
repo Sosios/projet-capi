@@ -1,4 +1,4 @@
-# TODO: explique avec tes mots à quoi sert ce workflow
+# Ce workflow permet de vérifier la validation de tout les tests existants
 name: CI
 
 # Cela permet que le workflow se déclenche lors des push et des pull request effectué sur la branche main

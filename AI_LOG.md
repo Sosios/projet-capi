@@ -21,6 +21,13 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : oui
 - **Ce que nous avons vérifié** : <tests lancés, lecture ligne à ligne, essai manuel...>
 - **Ce que nous avons changé ou rejeté, et pourquoi** :
 
+### 2026-11-30 : Vote caché, tour par tour (US-01)
+
+- **Demande (résumé fidèle)** : Développe le vote caché, chaque joueur vote à son tour. On a fourni l'ensemble du projet ainsi que le Bloc C de la S2.
+- **Résultat** : tel quel 
+- **Ce que nous avons vérifié** :  essai manuel
+- **Ce que nous avons changé ou rejeté, et pourquoi** :
+
 ### 2026-11-23 : Rédaction de l'intégration continue
 
 - **Demande (résumé fidèle)** : Ecrit moi le CI pour le projet, le agents.md a été fourni ainsi que la consigne du Bloc B de la séance 2
