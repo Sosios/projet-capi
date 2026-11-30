@@ -51,4 +51,7 @@ function moteurRegles(noTour, typeVote, votes) {
     return regle(votesValides);
 }
 
-module.exports = moteurRegles;
+// Export pour Jest (Node) ; dans le navigateur, la fonction reste globale
+if (typeof module !== 'undefined') {
+    module.exports = moteurRegles;
+}
