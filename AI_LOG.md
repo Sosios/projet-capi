@@ -21,6 +21,13 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : oui
 - **Ce que nous avons vérifié** : <tests lancés, lecture ligne à ligne, essai manuel...>
 - **Ce que nous avons changé ou rejeté, et pourquoi** :
 
+### 2026-11-30 : Vote caché, tour par tour (US-01, US-02, US-03)
+
+- **Demande (résumé fidèle)** : Développe le moteur de règle, il renvoit -1 si il n'y a pas de résultat valide sinon la valeur du vote obtenu. On a fourni l'ensemble du projet ainsi que le Bloc C de la S2 et une description détaillé des différents cas possible à l'issu d'un vote.
+- **Résultat** : tel quel 
+- **Ce que nous avons vérifié** :  essai manuel
+- **Ce que nous avons changé ou rejeté, et pourquoi** :
+
 ### 2026-11-30 : Vote caché, tour par tour (US-01)
 
 - **Demande (résumé fidèle)** : Développe le vote caché, chaque joueur vote à son tour. On a fourni l'ensemble du projet ainsi que le Bloc C de la S2.
