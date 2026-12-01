@@ -38,3 +38,26 @@ h1, h2{
     color:#ffffff;
 }
 
+.zoneVote{
+    grid-row: 2 / 4;
+    align-self: start;
+    justify-self: center;
+    text-align: center;
+}
+
+.messageVote{
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+#cartes{
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    gap: 8px;
+}
+
+.carte{
+    height: 80px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}

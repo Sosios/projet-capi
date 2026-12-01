@@ -1,0 +1,32 @@
+# Ce workflow permet de vérifier la validation de tout les tests existants
+name: CI
+
+# Cela permet que le workflow se déclenche lors des push et des pull request effectué sur la branche main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# On limite les droits à read car on veut seulement éxécuter le code
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Ubuntu et la machine virtuel uttilisé par Github qui permet 
+    runs-on: ubuntu-latest
+    steps:
+      # On télécharge le code du répo sur la machine virtuel
+      - uses: actions/checkout@v4
+
+      # On installe node.js qui est une dépendance nécessaire pour faire les commandes npm
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # On installe les dependances qui permettent le bon fonctionnement du code qui sont listées dans package-lock.json
+      - run: npm ci
+
+      # On execute les test 
+      - run: npm test
