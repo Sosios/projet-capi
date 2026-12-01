@@ -1,14 +1,18 @@
 const cartes = [0, 0.5, 1, 2, 3, 5, 8, 13, 20, 40, 100, '?', 'café'];
 let typeVote, noTour, fonctionnalite, noFonctionnalite;
 let indexJoueur, votesTour;
+let estimations = [];
 
 async function initVote() {
+    // Le type de vote est choisi sur l'écran d'import du backlog
+    typeVote = get('typeVote').value;
     await chargerBacklog();
     // Un backlog invalide ou vide est refusé, jamais utilisé
     if (!Array.isArray(fonctionnalites) || fonctionnalites.length === 0) {
         fonctionnalites = [];
         return;
     }
+    estimations = [];
     noFonctionnalite = 1;
     lancerVote(noFonctionnalite);
 }
@@ -26,7 +30,7 @@ function lancerTour() {
     afficherPasseAppareil("F" + noFonctionnalite, joueurs[indexJoueur]);
 }
 
-// Appelée par le bouton "Je suis prêt" : affiche les cartes au joueur courant
+// Appelée par le bouton "Voir mes cartes" : affiche les cartes au joueur courant
 function demarrerVoteJoueur() {
     afficherCartes("F" + noFonctionnalite, joueurs[indexJoueur]);
 }
@@ -42,17 +46,24 @@ function vote(carte) {
     }
 }
 
-// Révélation : affiche les votes de tous les joueurs
+// Révélation : le moteur dit si la fonctionnalité est validée (valeur) ou non (-1)
 function reveler() {
-    afficherVotesReveles("F" + noFonctionnalite, joueurs, votesTour);
+    const resultat = moteurRegles(noTour, typeVote, votesTour);
+    afficherVotesReveles("F" + noFonctionnalite, joueurs, votesTour, resultat);
 }
 
+// Pas de résultat valide : nouveau tour sur la même fonctionnalité
+function nouveauTour() {
+    noTour++;
+    lancerTour();
+}
+
+// Fonctionnalité validée : on enregistre l'estimation puis on passe à la suivante
 function terminerVote(proposition) {
+    estimations.push({ id: fonctionnalites[noFonctionnalite - 1].id, estimation: proposition });
     if (fonctionnalites.length > noFonctionnalite) {
-
+        lancerVote(noFonctionnalite + 1);
+    } else {
+        afficherFinSession(estimations);
     }
-}
-
-function isConsensus(votes) {
-
 }
