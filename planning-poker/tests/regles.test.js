@@ -1,4 +1,4 @@
-const moteurRegles = require('../logique/moteurRegles');
+const { moteurRegles } = require('../logique/moteurRegles');
 
 test('test_CA_03_1_tour1_non_unanime', ()=> {
     expect(moteurRegles(1,'moyenne',[5,5,8])).toBe(-1);

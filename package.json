@@ -1,6 +1,7 @@
 {
   "devDependencies": {
-    "jest": "^30.5.2"
+    "jest": "^30.5.2",
+    "typedoc": "^0.28.20"
   },
   "scripts": {
     "test": "jest"

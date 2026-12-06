@@ -30,3 +30,12 @@ jobs:
 
       # On execute les test 
       - run: npm test
+
+       # On génère la documentation à partir des commentaires du code (TypeDoc) dans le dossier docs-site
+      - run: npx typedoc
+
+      # On conserve la documentation comme artefact du run, téléchargeable depuis l'onglet Actions
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation
+          path: docs-site
