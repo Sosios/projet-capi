@@ -65,6 +65,6 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : oui
 
 ## Bilan (à compléter en séance 4, 3 lignes)
 
-- Nombre d'entrées et de propositions rejetées ou corrigées :
-- Tâches où l'IA a fait gagner du temps :
-- Tâches où l'IA a fait perdre du temps :
+- Nombre d'entrées et de propositions rejetées ou corrigées : 2
+- Tâches où l'IA a fait gagner du temps : 6
+- Tâches où l'IA a fait perdre du temps : 0
