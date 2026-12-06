@@ -1,12 +1,26 @@
 const CARTES_NUMERIQUES = [0, 0.5, 1, 2, 3, 5, 8, 13, 20, 40, 100];
 const EPSILON = 1e-9;
 
-// "?" et "café" sont des votes blancs : ignorés par toutes les règles
+
+/**
+ * Rôle : Vérifie si un vote est numérique pour mettre de côté les cartes '?' et 'Café' pour ne pas les prendres en compte dans la validation des règles
+ * @param {int} votes Ensemble des valeurs des cartes votés par chaque joueurs
+ * @returns {Boolean} Si le vote est numérique cela renvoie True sinon False
+ * Décision de la table : 
+ * - Majorité relative : validé, voir ligne 8
+ */
 function estVoteNumerique(vote) {
     return typeof vote === 'number';
 }
 
-// Règle stricte : consensus total, sinon -1
+/**
+ * Rôle : Donne le résultat du 1er tour, ou d'un tour à partir de la règle stricte
+ * @param {int} votes Ensemble des valeurs des cartes votés par chaque joueurs
+ * @returns {int} Valeur du vote donné à partir des votes, correspond à -1 si le vote n'est pas validé
+ * Décision de la table : 
+ * - Majorité relative : revote, voir ligne 2,3 et 5
+ * - Majorité absolue : validé, voir ligne 1 et ligne 4
+ */
 function regleStricte(votes) {
     const premier = votes[0];
     return votes.every((v) => v === premier) ? premier : -1;
@@ -24,7 +38,15 @@ function carteLaPlusProche(valeur) {
     return meilleure;
 }
 
-// Règle moyenne : moyenne des votes arrondie à la carte la plus proche
+/**
+ * Rôle : Donne le résultat d'un tour à partir de la règle moyenne 
+ * @param {int} votes Ensemble des valeurs des cartes votés par chaque joueurs
+ * @returns {int} Valeur du vote calculé à partir des votes
+ * Décision de la table : 
+ * - Majorité relative : validé, voir ligne 6
+ * - Egalité en majorité relative : validé, voir ligne 7
+ * - Majorité relative avec vote '?' : validé, voir ligne 8
+ */
 function regleMoyenne(votes) {
     const moyenne = votes.reduce((somme, v) => somme + v, 0) / votes.length;
     return carteLaPlusProche(moyenne);
