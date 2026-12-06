@@ -73,6 +73,20 @@ function afficherImportBacklog(){
     backlog.type = 'file';
     backlog.id = 'backlog';
 
+    const lblTypeVote = document.createElement('label');
+    lblTypeVote.style.color = 'white';
+    lblTypeVote.htmlFor = 'typeVote';
+    lblTypeVote.textContent = 'Règle de validation :';
+
+    const selectTypeVote = document.createElement('select');
+    selectTypeVote.id = 'typeVote';
+    [['strict', 'Stricte'], ['moyenne', 'Moyenne']].forEach(([valeur, texte]) => {
+        const option = document.createElement('option');
+        option.value = valeur;
+        option.textContent = texte;
+        selectTypeVote.appendChild(option);
+    });
+
     const confirmerBacklog = document.createElement('button');
     confirmerBacklog.id = 'confirmerBacklog';
     confirmerBacklog.innerHTML = 'Confirmer';
@@ -80,6 +94,8 @@ function afficherImportBacklog(){
 
     divFormBacklog.appendChild(lblBacklog);
     divFormBacklog.appendChild(backlog);
+    divFormBacklog.appendChild(lblTypeVote);
+    divFormBacklog.appendChild(selectTypeVote);
     divFormBacklog.appendChild(confirmerBacklog);
     plateau.appendChild(divFormBacklog);
 
@@ -158,7 +174,7 @@ function afficherTousOntVote(id){
     plateau.appendChild(divFin);
 }
 
-function afficherVotesReveles(id, noms, votes){
+function afficherVotesReveles(id, noms, votes, resultat){
     afficherFonctionnalite(id);
 
     const divResultat = document.createElement('div');
@@ -171,7 +187,45 @@ function afficherVotesReveles(id, noms, votes){
         ligne.textContent = nom + " : " + votes[i];
         divResultat.appendChild(ligne);
     });
+
+    const verdict = document.createElement('p');
+    verdict.className = 'messageVote';
+    const bouton = document.createElement('button');
+
+    if (resultat === -1) {
+        verdict.textContent = "Pas de résultat valide au tour " + noTour;
+        bouton.id = 'btnNouveauTour';
+        bouton.textContent = "Nouveau tour";
+        bouton.onclick = nouveauTour;
+    } else {
+        verdict.textContent = "Estimation validée : " + resultat;
+        bouton.id = 'btnSuivant';
+        bouton.textContent = (fonctionnalites.length > noFonctionnalite) ? "Fonctionnalité suivante" : "Terminer";
+        bouton.onclick = () => terminerVote(resultat);
+    }
+
+    divResultat.appendChild(verdict);
+    divResultat.appendChild(bouton);
     plateau.appendChild(divResultat);
+}
+
+function afficherFinSession(liste){
+    clearPlateau();
+
+    const titre = document.createElement('h2');
+    titre.textContent = "Estimations terminées";
+    plateau.appendChild(titre);
+
+    const divFin = document.createElement('div');
+    divFin.className = 'zoneVote';
+    divFin.id = 'finSession';
+    liste.forEach((e) => {
+        const ligne = document.createElement('p');
+        ligne.className = 'messageVote';
+        ligne.textContent = e.id + " : " + getFonctionnalite(e.id) + " → " + e.estimation;
+        divFin.appendChild(ligne);
+    });
+    plateau.appendChild(divFin);
 }
 
 window.onload = (event) => {
