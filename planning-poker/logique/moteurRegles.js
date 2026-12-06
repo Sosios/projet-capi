@@ -73,4 +73,9 @@ function moteurRegles(noTour, typeVote, votes) {
     return regle(votesValides);
 }
 
-//module.exports = moteurRegles;
+module.exports = {
+    moteurRegles,
+    estVoteNumerique,
+    regleStricte,
+    regleMoyenne,
+};
