@@ -4,7 +4,7 @@ const EPSILON = 1e-9;
 
 /**
  * Rôle : Vérifie si un vote est numérique pour mettre de côté les cartes '?' et 'Café' pour ne pas les prendres en compte dans la validation des règles
- * @param {int} votes Ensemble des valeurs des cartes votés par chaque joueurs
+ * @param {int} vote Ensemble des valeurs des cartes votés par chaque joueurs
  * @returns {Boolean} Si le vote est numérique cela renvoie True sinon False
  * Décision de la table : 
  * - Majorité relative : validé, voir ligne 8
@@ -15,7 +15,7 @@ function estVoteNumerique(vote) {
 
 /**
  * Rôle : Donne le résultat du 1er tour, ou d'un tour à partir de la règle stricte
- * @param {int} votes Ensemble des valeurs des cartes votés par chaque joueurs
+ * @param {int[]} votes Ensemble des valeurs des cartes votés par chaque joueurs
  * @returns {int} Valeur du vote donné à partir des votes, correspond à -1 si le vote n'est pas validé
  * Décision de la table : 
  * - Majorité relative : revote, voir ligne 2,3 et 5
@@ -40,7 +40,7 @@ function carteLaPlusProche(valeur) {
 
 /**
  * Rôle : Donne le résultat d'un tour à partir de la règle moyenne 
- * @param {int} votes Ensemble des valeurs des cartes votés par chaque joueurs
+ * @param {int[]} votes Ensemble des valeurs des cartes votés par chaque joueurs
  * @returns {int} Valeur du vote calculé à partir des votes
  * Décision de la table : 
  * - Majorité relative : validé, voir ligne 6
@@ -73,7 +73,4 @@ function moteurRegles(noTour, typeVote, votes) {
     return regle(votesValides);
 }
 
-// Export pour Jest (Node) ; dans le navigateur, la fonction reste globale
-if (typeof module !== 'undefined') {
-    module.exports = moteurRegles;
-}
+//module.exports = moteurRegles;

@@ -1,0 +1,5 @@
+{
+  "entryPoints": ["planning-poker/logique"],
+  "entryPointStrategy": "expand",
+  "out": "docs-site"
+}
