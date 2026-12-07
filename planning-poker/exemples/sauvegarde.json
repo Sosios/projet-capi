@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "projet": "Bibliothèque en ligne",
+  "joueurs":["Halim", "Théo", "Axel"],
+  "regle": "strict",
+  "backlog": [
+    { "id": "F1", "titre": "Rechercher un livre par titre" },
+    { "id": "F2", "titre": "Emprunter un livre disponible" },
+    { "id": "F3", "titre": "Recevoir un rappel avant la date de retour" }
+  ],
+  "estimations":[
+    { "id": "F1", "estimation": 5},
+    { "id": "F2", "estimation": 8},
+    { "id": "F3" }
+  ],
+  "noFonctionnalite":3
+}
