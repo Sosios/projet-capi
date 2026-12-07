@@ -48,8 +48,47 @@ function vote(carte) {
 
 // Révélation : le moteur dit si la fonctionnalité est validée (valeur) ou non (-1)
 function reveler() {
+    // Tous les joueurs ont joué café : on sauvegarde et on arrête, sans passer par le moteur
+    if (tousCafe(votesTour)) {
+        pauseCafe();
+        return;
+    }
     const resultat = moteurRegles(noTour, typeVote, votesTour);
     afficherVotesReveles("F" + noFonctionnalite, joueurs, votesTour, resultat);
+}
+
+// Pause café : l'état de la partie est écrit en JSON et proposé au téléchargement
+function pauseCafe() {
+    const etat = construireEtat(joueurs, typeVote, fonctionnalites, estimations, noFonctionnalite);
+    afficherPauseCafe(serialiser(etat));
+}
+
+// Appelée par le bouton "Charger" du menu : lit le fichier de sauvegarde choisi
+async function chargerPartie() {
+    const fichier = get('fichierSauvegarde').files[0];
+    if (!fichier) {
+        alert("Veuillez choisir un fichier de sauvegarde.");
+        return;
+    }
+
+    let etat;
+    try {
+        etat = deserialiser(await fichier.text(), Object.keys(regles));
+    } catch (e) {
+        // Une sauvegarde invalide est refusée, jamais utilisée
+        alert("Sauvegarde invalide : " + e.message);
+        return;
+    }
+    reprendrePartie(etat);
+}
+
+// Remet l'état en place et relance la fonctionnalité courante au premier tour
+function reprendrePartie(etat) {
+    joueurs = etat.joueurs;
+    typeVote = etat.regle;
+    fonctionnalites = etat.backlog;
+    estimations = etat.estimations;
+    lancerVote(etat.noFonctionnalite);
 }
 
 // Pas de résultat valide : nouveau tour sur la même fonctionnalité

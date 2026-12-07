@@ -228,6 +228,46 @@ function afficherFinSession(liste){
     plateau.appendChild(divFin);
 }
 
+// Fin propre quand tous les joueurs ont joué café : plus de vote, seulement la sauvegarde
+function afficherPauseCafe(contenuSauvegarde){
+    clearPlateau();
+
+    const titre = document.createElement('h2');
+    titre.textContent = "Pause café";
+    plateau.appendChild(titre);
+
+    const divCafe = document.createElement('div');
+    divCafe.className = 'zoneVote';
+    divCafe.id = 'pauseCafe';
+
+    const message = document.createElement('p');
+    message.className = 'messageVote';
+    message.textContent = "Tous les joueurs ont joué café. Téléchargez la sauvegarde pour reprendre plus tard.";
+
+    const btnTelecharger = document.createElement('button');
+    btnTelecharger.id = 'btnSauvegarde';
+    btnTelecharger.textContent = "Télécharger la sauvegarde";
+    btnTelecharger.onclick = () => telechargerJson('sauvegarde-planning-poker.json', contenuSauvegarde);
+
+    const btnMenu = document.createElement('button');
+    btnMenu.id = 'btnMenu';
+    btnMenu.textContent = "Retour au menu";
+    btnMenu.onclick = () => location.reload();
+
+    divCafe.appendChild(message);
+    divCafe.appendChild(btnTelecharger);
+    divCafe.appendChild(btnMenu);
+    plateau.appendChild(divCafe);
+}
+
+// Propose un fichier JSON au téléchargement
+function telechargerJson(nomFichier, contenu){
+    const lien = document.createElement('a');
+    lien.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(contenu);
+    lien.download = nomFichier;
+    lien.click();
+}
+
 window.onload = (event) => {
 	initPlanningPoker();
 };

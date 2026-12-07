@@ -6,6 +6,7 @@
     <link type="text/css" charset="utf-8" href="style.css" rel="stylesheet" media="screen" />
     <script type="text/javascript" charset="utf-8" src="logique/joueur.js"></script>
     <script type="text/javascript" charset="utf-8" src="logique/moteurRegles.js"></script>
+    <script type="text/javascript" charset="utf-8" src="logique/sauvegarde.js"></script>
     <script type="text/javascript" charset="utf-8" src="logique/vote.js"></script>
     <script type="text/javascript" charset="utf-8" src="logique/backlog.js"></script>
     <script type="text/javascript" charset="utf-8" src="interface/app.js"></script>
@@ -20,6 +21,11 @@
             <div id="divNbJoueurs">
                 <input id="inputNbJoueurs">
                 <button onclick="afficherInputJoueur()" id="confirmerNbJoueurs">Confirmer</button>
+            </div>
+            <div id="divChargerPartie">
+                <h2>Ou reprendre une partie sauvegardée</h2>
+                <input type="file" id="fichierSauvegarde" accept=".json">
+                <button onclick="chargerPartie()" id="confirmerChargement">Charger</button>
             </div>
         </div>
      </div>

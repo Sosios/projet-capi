@@ -62,6 +62,13 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : oui
 - **Résultat** : tel quel
 - **Ce que nous avons vérifié** : lecture ligne à ligne
 - **Ce que nous avons changé ou rejeté, et pourquoi** : 
+  
+### 2026-12-06 : Bloc D, export JSON, pause café, sauvegarde et reprise
+
+- **Demande (résumé fidèle)** : Écris le code de production du Bloc D (export JSON final, carte café avec sauvegarde, reprise depuis le menu). On a fourni le projet complet et l'énoncé du Bloc D. Les tests sont écrits par nous.
+- **Résultat** : accepté tel quel
+- **Ce que nous avons vérifié** : lecture ligne à ligne
+- **Ce que nous avons changé ou rejeté, et pourquoi** :
 
 ## Bilan (à compléter en séance 4, 3 lignes)
 

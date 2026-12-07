@@ -73,9 +73,12 @@ function moteurRegles(noTour, typeVote, votes) {
     return regle(votesValides);
 }
 
-module.exports = {
-    moteurRegles,
-    estVoteNumerique,
-    regleStricte,
-    regleMoyenne,
-};
+// Dans le navigateur, `module` n'existe pas : l'export ne sert qu'à Jest
+if (typeof module !== 'undefined') {
+    module.exports = {
+        moteurRegles,
+        estVoteNumerique,
+        regleStricte,
+        regleMoyenne,
+    };
+}
