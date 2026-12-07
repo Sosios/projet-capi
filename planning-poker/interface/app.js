@@ -226,6 +226,15 @@ function afficherFinSession(liste){
         divFin.appendChild(ligne);
     });
     plateau.appendChild(divFin);
+
+    const btnExport = document.createElement('button');
+    btnExport.id = 'btnExport';
+    btnExport.textContent = "Télécharger l'export JSON";
+    btnExport.onclick = () => {
+        const contenu = JSON.stringify(construireExport(typeVote, fonctionnalites, liste), null, 2);
+        telechargerJson('estimations.json', contenu);
+    };
+    plateau.appendChild(btnExport);
 }
 
 // Fin propre quand tous les joueurs ont joué café : plus de vote, seulement la sauvegarde
