@@ -7,7 +7,7 @@
 
 | Outil | Modèle (si connu) | Mode (autocomplétion, chat, agent) |
 |---|---|---|
-| ChatGpt | Sonnet 5.5 | Chat |
+| ChatGpt | - | Chat |
 | Claude | Sonnet 5.5 | Chat |
 
 Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : oui : /agents.md
@@ -19,7 +19,14 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : oui
 - **Demande (résumé fidèle)** : <ce que vous avez demandé, avec le contexte fourni : fichiers, tests...>
 - **Résultat** : <accepté tel quel / modifié / rejeté>
 - **Ce que nous avons vérifié** : <tests lancés, lecture ligne à ligne, essai manuel...>
-- **Ce que nous avons changé ou rejeté, et pourquoi** :
+- **Ce que nous avons changé ou rejeté, et pourquoi** : Modification du badge de ci et des prérequis, car l'ia n'avait pas toutes les informations nécessaire
+
+### AAAA-MM-JJ : Rédaction Readme
+
+- **Demande (résumé fidèle)** : Mettre à jour le readme, on lui a donné les nouveaux fichiers d'exemples json et les consignes 1 à 4 de la partie Readme du rendu final.
+- **Résultat** : modifié 
+- **Ce que nous avons vérifié** : lecture ligne à ligne
+- **Ce que nous avons changé ou rejeté, et pourquoi** : 
 
 ### 2026-11-30 : Vote caché, tour par tour (US-01, US-02, US-03)
 
